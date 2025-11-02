@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Többnyelvű Fordító PRO+</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #1a1a2e, #0f3460, #16213e);
+      background-size: 300% 300%;
+      animation: bgMove 10s infinite alternate;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: left top; }
+      100% { background-position: right bottom; }
+    }
+
+    .translator-box {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(140, 82, 255, 0.3);
+      width: 90%;
+      max-width: 460px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .translator-box:hover {
+      transform: scale(1.02);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    select {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+      flex: 1;
+    }
+
+    .swap-btn {
+      background: linear-gradient(90deg, #7b2ff7, #f107a3);
+      border: none;
+      color: white;
+      font-size: 18px;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .swap-btn:hover {
+      transform: rotate(180deg);
+      box-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 16px;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      resize: none;
+      outline: none;
+      margin-top: 10px;
+    }
+
+    .mode-select {
+      width: 100%;
+      margin-top: 10px;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 15px;
+    }
+
+    button {
+      margin-top: 15px;
+      background: linear-gradient(90deg, #7b2ff7, #f107a3);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      letter-spacing: 0.5px;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #a855f7, #ec4899);
+      transform: translateY(-2px);
+      box-shadow: 0 0 10px rgba(248, 0, 255, 0.4);
+    }
+
+    .speak-btn {
+      margin-top: 10px;
+      background: linear-gradient(90deg, #06b6d4, #3b82f6);
+    }
+
+    .result {
+      margin-top: 20px;
+      background-color: rgba(255, 255, 255, 0.08);
+      padding: 12px;
+      border-radius: 10px;
+      min-height: 60px;
+      font-size: 15px;
+      text-align: left;
+    }
+
+    .loading {
+      color: #bdbdbd;
+      font-style: italic;
+      animation: pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      margin-top: 10px;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="translator-box">
+    <h1>🌙 Többnyelvű Fordító PRO+</h1>
+
+    <div class="controls">
+      <select id="fromLang">
+        <option value="hu">Magyar</option>
+        <option value="en">Angol</option>
+        <option value="de">Német</option>
+        <option value="fr">Francia</option>
+        <option value="es">Spanyol</option>
+        <option value="it">Olasz</option>
+        <option value="pl">Lengyel</option>
+        <option value="nl">Holland</option>
+        <option value="pt">Portugál</option>
+        <option value="sv">Svéd</option>
+        <option value="tr">Török</option>
+        <option value="ru">Orosz</option>
+        <option value="ar">Arab</option>
+        <option value="ja">Japán</option>
+        <option value="zh">Kínai</option>
+      </select>
+
+      <button class="swap-btn" onclick="swapLanguages()">⮂</button>
+
+      <select id="toLang">
+        <option value="en">Angol</option>
+        <option value="hu">Magyar</option>
+        <option value="de">Német</option>
+        <option value="fr">Francia</option>
+        <option value="es">Spanyol</option>
+        <option value="it">Olasz</option>
+        <option value="pl">Lengyel</option>
+        <option value="nl">Holland</option>
+        <option value="pt">Portugál</option>
+        <option value="sv">Svéd</option>
+        <option value="tr">Török</option>
+        <option value="ru">Orosz</option>
+        <option value="ar">Arab</option>
+        <option value="ja">Japán</option>
+        <option value="zh">Kínai</option>
+      </select>
+    </div>
+
+    <textarea id="inputText" placeholder="Írd ide a szöveget..."></textarea>
+
+    <select id="mode" class="mode-select">
+      <option value="normal">🌐 Normál mód</option>
+      <option value="formal">🧑‍💼 Formális fordítás</option>
+      <option value="slang">😎 Szleng / laza mód</option>
+    </select>
+
+    <button onclick="translateText()">Fordítás</button>
+    <button class="speak-btn" onclick="speakTranslation()">🔊 Felolvasás</button>
+    <div id="result" class="result"></div>
+
+    <footer>Made by Marcell ✨</footer>
+  </div>
+
+  <script>
+    let lastTranslation = "";
+    let lastLang = "en";
+
+    function swapLanguages() {
+      const from = document.getElementById("fromLang");
+      const to = document.getElementById("toLang");
+      const temp = from.value;
+      from.value = to.value;
+      to.value = temp;
+    }
+
+    async function translateText() {
+      const text = document.getElementById("inputText").value.trim();
+      const fromLang = document.getElementById("fromLang").value;
+      const toLang = document.getElementById("toLang").value;
+      const mode = document.getElementById("mode").value;
+      const resultDiv = document.getElementById("result");
+
+      if (!text) {
+        resultDiv.innerHTML = "<span style='color: #f87171;'>Írj be egy szöveget!</span>";
+        return;
+      }
+
+      resultDiv.innerHTML = "<span class='loading'>Fordítás folyamatban...</span>";
+
+      let moddedText = text;
+      if (mode === "formal") moddedText = "Please translate this text formally: " + text;
+      if (mode === "slang") moddedText = "Translate this text in a cool, slangy way: " + text;
+
+      try {
+        const response = await fetch(
+          `https://api.mymemory.translated.net/get?q=${encodeURIComponent(moddedText)}&langpair=${fromLang}|${toLang}`
+        );
+        const data = await response.json();
+        const translated = data.responseData.translatedText;
+
+        lastTranslation = translated;
+        lastLang = toLang;
+
+        resultDiv.innerHTML = `<strong style="color:#93c5fd;">Fordítás (${fromLang.toUpperCase()} ➜ ${toLang.toUpperCase()}):</strong><br>${translated}`;
+      } catch (error) {
+        resultDiv.innerHTML = "<span style='color: #f87171;'>Hiba történt a fordítás során.</span>";
+      }
+    }
+
+    function speakTranslation() {
+      if (!lastTranslation) {
+        alert("Nincs lefordított szöveg a felolvasáshoz!");
+        return;
+      }
+
+      const utterance = new SpeechSynthesisUtterance(lastTranslation);
+      utterance.lang = lastLang;
+      speechSynthesis.speak(utterance);
+    }
+  </script>
+</body>
+</html>
